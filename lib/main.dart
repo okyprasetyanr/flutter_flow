@@ -16,7 +16,7 @@ class MainApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         builder: (context, child) {
-          // Get Original DPI size
+          // Get Device DPI size
           final mediaQuery = MediaQuery.of(context);
           final double aspectRatio =
               mediaQuery.size.height / mediaQuery.size.width;
