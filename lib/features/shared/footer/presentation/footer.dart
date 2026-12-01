@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
-import 'package:flutter_flow/features/shared/footer/presentation/animation_bounce/animation_bounce.dart';
+import 'package:flutter_flow/features/shared/widget/animation_bounce/animation_bounce.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class Footer extends StatefulWidget {

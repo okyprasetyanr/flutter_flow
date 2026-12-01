@@ -1,8 +1,9 @@
+import 'package:flutter_flow/shared/helper/helper_common/helper_common.dart';
 import 'package:intl/intl.dart';
 
 class HelperDateConvert {
-  static const String _uiPatternWithMinute = 'yyyy-MM-dd HH:mm:ss';
-  static const String _uiPatternDateOnly = 'yyyy-MM-dd';
+  static const String _uiPatternWithMinute = 'dd MMM yyyy HH:mm:ss';
+  static const String _uiPatternDateOnly = 'dd MMM yyy';
 
   static DateTime toDateTime(dynamic dateRaw) {
     if (dateRaw is DateTime) return dateRaw;
@@ -40,6 +41,15 @@ class HelperDateConvert {
 
   static String getHour(DateTime? date) {
     final safeDate = date ?? DateTime.now();
-    return "${safeDate.hour}-${safeDate.minute}";
+
+    devLog(
+      "HelperDateConvert: getHour: ${safeDate.hour} - ${safeDate.minute}: $safeDate",
+    );
+    return "${safeDate.hour}:${safeDate.minute}";
+  }
+
+  static bool getToday(DateTime date) {
+    devLog("HelperDateConvert: getToday: ${date.day} - ${DateTime.now().day}");
+    return date.day == DateTime.now().day;
   }
 }

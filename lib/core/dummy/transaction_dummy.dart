@@ -10,7 +10,7 @@ class TransactionDummy {
       "type": "expense",
       "icon_id": "food",
       "color_hex": "#EF4444",
-      "date": "2026-11-26",
+      "date": "2026-11-26 12:21:43",
     },
     {
       "id": "trx_002",
@@ -22,7 +22,7 @@ class TransactionDummy {
       "type": "income",
       "icon_id": "other",
       "color_hex": "#22C55E",
-      "date": "2026-11-26",
+      "date": "2026-11-26 14:22:53",
     },
     {
       "id": "trx_003",
@@ -34,7 +34,7 @@ class TransactionDummy {
       "type": "expense",
       "icon_id": "other",
       "color_hex": "#EF4444",
-      "date": "2026-11-25",
+      "date": "2026-11-25 09:12:33",
     },
     {
       "id": "trx_004",
@@ -45,7 +45,7 @@ class TransactionDummy {
       "type": "expense",
       "icon_id": "mobileData",
       "color_hex": "#3B82F6",
-      "date": "2026-11-25",
+      "date": "2026-11-25 21:08:14",
     },
     {
       "id": "trx_005",
@@ -57,7 +57,7 @@ class TransactionDummy {
       "type": "expense",
       "icon_id": "gas",
       "color_hex": "#F97316",
-      "date": "2026-11-24",
+      "date": "2026-11-24 22:01:34",
     },
   ];
 }

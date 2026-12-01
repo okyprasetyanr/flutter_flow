@@ -9,9 +9,18 @@ class CardFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-      child: Text(filterMenu.text, style: lv1TextStyleBold),
+    return Expanded(
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(10),
+          child: Text(
+            filterMenu.text,
+            style: lv1TextStyleBold,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
     );
   }
 }

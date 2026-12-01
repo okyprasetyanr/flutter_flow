@@ -216,6 +216,18 @@ final lv1TextStyleBold = GoogleFonts.poppins(
   fontSize: 18,
 );
 
+final lv1TextStyleBoldRed = GoogleFonts.poppins(
+  color: AppPropertyColor.red,
+  fontWeight: FontWeight.w500,
+  fontSize: 18,
+);
+
+final lv1TextStyleBoldPrimary = GoogleFonts.poppins(
+  color: AppPropertyColor.primary,
+  fontWeight: FontWeight.w500,
+  fontSize: 18,
+);
+
 final lv1TextStyleBoldItalic = GoogleFonts.poppins(
   fontStyle: FontStyle.italic,
   color: AppPropertyColor.black,
@@ -268,6 +280,12 @@ final lv0TextStyleRED = GoogleFonts.poppins(
 final lv2TextStyle = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w300,
+  fontSize: 22,
+);
+
+final lv2TextStyleLightBold = GoogleFonts.poppins(
+  color: AppPropertyColor.black,
+  fontWeight: FontWeight.w500,
   fontSize: 22,
 );
 

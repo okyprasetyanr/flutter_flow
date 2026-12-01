@@ -47,13 +47,16 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onTapOutside: (event) {
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
       focusNode: focusNode,
       textAlign: alignEnd ? TextAlign.end : TextAlign.start,
       validator: validator,
       keyboardType: inputType ?? TextInputType.text,
       enabled: enable,
       controller: controller,
-      style: lv05TextStyle,
+      style: lv1TextStyle,
       obscureText: password ? !visiblepass : false,
       decoration: InputDecoration(
         focusedBorder: OutlineInputBorder(
@@ -74,8 +77,6 @@ class CustomTextField extends StatelessWidget {
         hint: hintVisibility
             ? Text("${label ?? ""}...", style: lv1TextStyle)
             : null,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 5),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(moreRadius ? 13 : 6),
         ),

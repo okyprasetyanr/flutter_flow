@@ -5,6 +5,7 @@ import 'package:flutter_flow/features/shared/enum/icon_from_id.dart';
 import 'package:flutter_flow/features/transaction/domain/enum/model_transaction.dart';
 import 'package:flutter_flow/features/transaction/domain/enum/type_transaction.dart';
 import 'package:flutter_flow/shared/helper/helper_color/helper_color.dart';
+import 'package:flutter_flow/shared/helper/helper_common/helper_common.dart';
 import 'package:flutter_flow/shared/helper/helper_date/helper_date_convert/helper_date_convert.dart';
 
 class ModelTransaction with Equatable {
@@ -31,6 +32,9 @@ class ModelTransaction with Equatable {
   });
 
   factory ModelTransaction.fromJson({required Map<String, dynamic> data}) {
+    devLog(
+      "ModelTransaction: data: date: ${HelperDateConvert.toDateTime(data[EnumModelTransaction.date.value])}",
+    );
     return ModelTransaction(
       id: data[EnumModelTransaction.id.value],
       title: data[EnumModelTransaction.title.value],
