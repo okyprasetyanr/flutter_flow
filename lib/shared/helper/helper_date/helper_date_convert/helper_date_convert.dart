@@ -32,4 +32,14 @@ class HelperDateConvert {
     final safeDate = date ?? DateTime.now();
     return safeDate.toIso8601String();
   }
+
+  static String getDate(DateTime? date) {
+    final safeDate = date ?? DateTime.now();
+    return "${safeDate.day}-${safeDate.month}-${safeDate.year}";
+  }
+
+  static String getHour(DateTime? date) {
+    final safeDate = date ?? DateTime.now();
+    return "${safeDate.hour}-${safeDate.minute}";
+  }
 }

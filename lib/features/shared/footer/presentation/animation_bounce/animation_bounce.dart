@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AnimationBounce extends StatefulWidget {
-  final Widget child;
   final VoidCallback onTap;
+  final Widget child;
 
-  const AnimationBounce({super.key, required this.child, required this.onTap});
+  const AnimationBounce({super.key, required this.onTap, required this.child});
 
   @override
   State<AnimationBounce> createState() => _AnimationBounce();
@@ -20,12 +20,12 @@ class _AnimationBounce extends State<AnimationBounce>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 100),
+      duration: const Duration(milliseconds: 2000),
     );
     // Mengatur skala dari 1.0 (normal) ke 0.95 (mengecil)
     _scaleAnimation = Tween<double>(
       begin: 1.0,
-      end: 0.95,
+      end: 1.30,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 

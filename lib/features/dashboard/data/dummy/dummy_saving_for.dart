@@ -7,14 +7,14 @@ List<ModelSavingFor> dummySavingFor() {
       dreamName: "Mobil",
       dreamPrice: 200000000,
       dreamCollected: 200000000,
-      percent: formatPercent(priceA: 200000000, priceB: 200000000),
+      percent: formatPercent(collected: 200000000, target: 200000000),
       reach: true,
     ),
     ModelSavingFor(
       dreamName: "Motor",
       dreamPrice: 92000000,
       dreamCollected: 35000000,
-      percent: formatPercent(priceA: 35000000, priceB: 92000000),
+      percent: formatPercent(collected: 35000000, target: 92000000),
       reach: false,
     ),
   ];

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
+import 'package:flutter_flow/features/shared/footer/presentation/animation_bounce/animation_bounce.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class Footer extends StatefulWidget {
@@ -20,33 +21,38 @@ class _FooterState extends State<Footer> {
           children: [
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  GestureDetector(
-                    child: Column(
-                      children: [
-                        Icon(Icons.home, color: AppPropertyColor.primary),
-                        Text("Dashboard", style: lv1TextStyle),
-                      ],
+                  Expanded(
+                    child: AnimationBounce(
+                      onTap: () => (),
+                      child: Column(
+                        children: [
+                          Icon(Icons.home, color: AppPropertyColor.primary),
+                          Text("Dashboard", style: lv05TextStyle),
+                        ],
+                      ),
                     ),
                   ),
-                  GestureDetector(
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.inventory_rounded,
-                          color: AppPropertyColor.primary,
-                        ),
-                        Text("Transaction", style: lv1TextStyle),
-                      ],
+                  Expanded(
+                    child: AnimationBounce(
+                      onTap: () => (),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.inventory_rounded,
+                            color: AppPropertyColor.primary,
+                          ),
+                          Text("Transaction", style: lv05TextStyle),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: 10),
-            GestureDetector(
-              onTapDown: (details) => (),
+            AnimationBounce(
+              onTap: () => (),
               child: Container(
                 height: 50,
                 width: 50,
@@ -60,28 +66,33 @@ class _FooterState extends State<Footer> {
             const SizedBox(width: 10),
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  GestureDetector(
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.trending_up_rounded,
-                          color: AppPropertyColor.primary,
-                        ),
-                        Text("Statistic", style: lv1TextStyle),
-                      ],
+                  Expanded(
+                    child: AnimationBounce(
+                      onTap: () => (),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.trending_up_rounded,
+                            color: AppPropertyColor.primary,
+                          ),
+                          Text("Statistic", style: lv05TextStyle),
+                        ],
+                      ),
                     ),
                   ),
-                  GestureDetector(
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.more_horiz_rounded,
-                          color: AppPropertyColor.primary,
-                        ),
-                        Text("Other", style: lv1TextStyle),
-                      ],
+                  Expanded(
+                    child: AnimationBounce(
+                      onTap: () => (),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.more_horiz_rounded,
+                            color: AppPropertyColor.primary,
+                          ),
+                          Text("Other", style: lv05TextStyle),
+                        ],
+                      ),
                     ),
                   ),
                 ],

@@ -27,9 +27,9 @@ String formatDisc(int disc) {
   return "(-$disc%)";
 }
 
-double formatPercent({required double priceA, required double priceB}) {
-  final getPercent = (priceA / priceB) * 100;
-  return getPercent;
+double formatPercent({required double collected, required double target}) {
+  final getPercent = (collected / target) * 100;
+  return double.parse(getPercent.toStringAsFixed(2));
 }
 // class UserSession {
 //   static DataUserRepositoryCache? repo;

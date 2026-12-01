@@ -26,6 +26,12 @@ final titleTextStyle2 = GoogleFonts.poppins(
   fontSize: 40,
 );
 
+final titleTextStyle2White = GoogleFonts.poppins(
+  color: AppPropertyColor.white,
+  fontWeight: FontWeight.w700,
+  fontSize: 40,
+);
+
 final subTitleTextStyleBold = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w500,
