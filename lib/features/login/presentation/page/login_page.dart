@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
 import 'package:flutter_flow/features/login/presentation/widget/decortaion/login_decoration.dart';
-import 'package:flutter_flow/features/transaction/presentation/page/transaction_page.dart';
+import 'package:flutter_flow/features/main_menu/presentation/page/main_menu_page.dart';
 import 'package:flutter_flow/shared/common_widget/button/custom_button.dart';
 import 'package:flutter_flow/shared/common_widget/text_field/custom_text_field.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
@@ -102,7 +102,7 @@ class _LoginPageState extends State<LoginPage> {
                             onPressed: () => Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const TransactionPage(),
+                                builder: (context) => const MainMenuPage(),
                               ),
                             ),
                           ),

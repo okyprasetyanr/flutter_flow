@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 class AnimationBounce extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
+  final bool pop;
 
-  const AnimationBounce({super.key, required this.onTap, required this.child});
+  const AnimationBounce({
+    super.key,
+    required this.onTap,
+    required this.child,
+    this.pop = true,
+  });
 
   @override
   State<AnimationBounce> createState() => _AnimationBounce();
@@ -22,27 +28,25 @@ class _AnimationBounce extends State<AnimationBounce>
       vsync: this,
       duration: const Duration(milliseconds: 2000),
     );
-    // Mengatur skala dari 1.0 (normal) ke 0.95 (mengecil)
     _scaleAnimation = Tween<double>(
       begin: 1.0,
-      end: 1.30,
+      end: widget.pop ? 1.30 : 0.5,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
   void dispose() {
-    _controller.dispose(); // Wajib di-dispose agar tidak memory leak
+    _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // Metode build() ini HANYA dipanggil 1x seumur hidup widget!
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => _controller.forward(), // Jalankan animasi mengecil
+      onTapDown: (_) => _controller.forward(),
       onTapUp: (_) {
-        _controller.reverse(); // Kembalikan ke ukuran semula
+        _controller.reverse();
         widget.onTap();
       },
       onTapCancel: () => _controller.reverse(),

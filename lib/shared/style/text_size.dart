@@ -35,19 +35,19 @@ final titleTextStyle2White = GoogleFonts.poppins(
 final subTitleTextStyleBold = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w500,
-  fontSize: 18,
+  fontSize: 35,
 );
 
 final titleTextStyleWhite = GoogleFonts.poppins(
   color: AppPropertyColor.white,
   fontWeight: FontWeight.w600,
-  fontSize: 18,
+  fontSize: 40,
 );
 
 final subTitleTextStyle = GoogleFonts.poppins(
-  color: AppPropertyColor.primary,
-  fontWeight: FontWeight.w900,
-  fontSize: 18,
+  color: AppPropertyColor.black,
+  fontWeight: FontWeight.w700,
+  fontSize: 35,
 );
 
 final transactionSuccessTextStyle = GoogleFonts.poppins(
@@ -280,6 +280,12 @@ final lv0TextStyleRED = GoogleFonts.poppins(
 final lv2TextStyle = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w300,
+  fontSize: 22,
+);
+
+final lv2TextStyleLightBoldPrimary = GoogleFonts.poppins(
+  color: AppPropertyColor.primary,
+  fontWeight: FontWeight.w400,
   fontSize: 22,
 );
 
