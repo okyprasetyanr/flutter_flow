@@ -3,7 +3,8 @@ import 'package:intl/intl.dart';
 
 class HelperDateConvert {
   static const String _uiPatternWithMinute = 'dd MMM yyyy HH:mm:ss';
-  static const String _uiPatternDateOnly = 'dd MMM yyy';
+  static const String _uiPatternDateOnly = 'dd MMM yyyy';
+  static const String _uiPatternMonthOnly = 'MMM yyyy';
 
   static DateTime toDateTime(dynamic dateRaw) {
     if (dateRaw is DateTime) return dateRaw;
@@ -18,14 +19,28 @@ class HelperDateConvert {
       try {
         return DateFormat(_uiPatternDateOnly).parse(dateRaw.toString());
       } catch (_) {
-        return DateTime.now();
+        try {
+          return DateFormat(_uiPatternMonthOnly).parse(dateRaw.toString());
+        } catch (_) {
+          return DateTime.now();
+        }
       }
     }
   }
 
-  static String toDisplayUI({DateTime? date, bool withMinute = false}) {
+  static String toDisplayUI({
+    DateTime? date,
+    bool withMinute = false,
+    bool monthOnly = false,
+  }) {
     final safeDate = date ?? DateTime.now();
-    final pattern = withMinute ? _uiPatternWithMinute : _uiPatternDateOnly;
+    String pattern = _uiPatternDateOnly;
+    if (withMinute) {
+      pattern = _uiPatternWithMinute;
+    } else if (monthOnly) {
+      pattern = _uiPatternMonthOnly;
+    }
+
     return DateFormat(pattern).format(safeDate);
   }
 

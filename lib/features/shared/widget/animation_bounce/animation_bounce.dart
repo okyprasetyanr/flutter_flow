@@ -30,7 +30,7 @@ class _AnimationBounce extends State<AnimationBounce>
     );
     _scaleAnimation = Tween<double>(
       begin: 1.0,
-      end: widget.pop ? 1.30 : 0.5,
+      end: widget.pop ? 1.2 : 0.8,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
