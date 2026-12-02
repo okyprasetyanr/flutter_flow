@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_flow/features/dashboard/presentation/widget/summary/summary_donut_chart/summary_donut_chart.dart';
-import 'package:flutter_flow/features/dashboard/presentation/widget/summary/summary_legends/summary_legends.dart';
+import 'package:flutter_flow/features/dashboard/data/dummy/dummy_category.dart';
+import 'package:flutter_flow/features/shared/widget/summary/summary_donut_chart/summary_donut_chart.dart';
+import 'package:flutter_flow/features/shared/widget/summary/summary_legends/summary_legends.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class SummaryMain extends StatelessWidget {
@@ -8,6 +9,7 @@ class SummaryMain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final categories = dummyCategories();
     return SizedBox(
       height: 200,
       child: Column(
@@ -35,12 +37,9 @@ class SummaryMain extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // 1. Left-side: Donut Chart
-                    Expanded(child: SummaryDonutChart()),
+                    Expanded(child: SummaryDonutChart(categories: categories)),
                     const SizedBox(width: 24),
-
-                    // 2. Right-side: Legends
-                    Expanded(child: SummaryLegends()),
+                    Expanded(child: SummaryLegends(categories: categories)),
                   ],
                 ),
               ),

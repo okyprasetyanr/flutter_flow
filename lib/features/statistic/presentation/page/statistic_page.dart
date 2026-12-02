@@ -168,7 +168,7 @@ class _StatisticPageState extends State<StatisticPage> {
           ],
         ),
         const SizedBox(height: 5),
-        StatisticDiagram(),
+        Expanded(child: StatisticDiagram()),
       ],
     );
   }

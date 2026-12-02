@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_flow/features/dashboard/data/dummy/dummy_category.dart';
+import 'package:flutter_flow/features/dashboard/domain/model/model_budget_category.dart';
 
 class SummaryLegends extends StatelessWidget {
-  const SummaryLegends({super.key});
+  final List<ModelBudgetCategory> categories;
+  const SummaryLegends({super.key, required this.categories});
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: dummyCategories().length,
+      itemCount: categories.length,
       itemBuilder: (context, index) {
-        final dataCategory = dummyCategories()[index];
+        final dataCategory = categories[index];
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(

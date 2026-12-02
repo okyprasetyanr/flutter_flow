@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_flow/features/dashboard/data/dummy/dummy_category.dart';
-import 'package:flutter_flow/features/dashboard/presentation/widget/summary/summary_donut_chart/donut_chart_painter/donut_chart_painter.dart';
+import 'package:flutter_flow/features/dashboard/domain/model/model_budget_category.dart';
+import 'package:flutter_flow/features/shared/widget/summary/summary_donut_chart/donut_chart_painter/donut_chart_painter.dart';
 
 class SummaryDonutChart extends StatelessWidget {
-  const SummaryDonutChart({super.key});
+  final List<ModelBudgetCategory> categories;
+  const SummaryDonutChart({super.key, required this.categories});
 
   @override
   Widget build(BuildContext context) {
@@ -15,10 +16,7 @@ class SummaryDonutChart extends StatelessWidget {
         children: [
           CustomPaint(
             size: const Size(130, 130),
-            painter: DonutChartPainter(
-              categories: dummyCategories(),
-              strokeWidth: 18,
-            ),
+            painter: DonutChartPainter(categories: categories, strokeWidth: 18),
           ),
           const Column(
             mainAxisSize: MainAxisSize.min,

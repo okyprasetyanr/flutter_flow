@@ -289,6 +289,12 @@ final lv2TextStyleLightBoldPrimary = GoogleFonts.poppins(
   fontSize: 22,
 );
 
+final lv2TextStyleLightBoldWhite = GoogleFonts.poppins(
+  color: AppPropertyColor.white,
+  fontWeight: FontWeight.w400,
+  fontSize: 22,
+);
+
 final lv2TextStyleLightBold = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w500,
@@ -297,6 +303,12 @@ final lv2TextStyleLightBold = GoogleFonts.poppins(
 
 final lv2TextStyleBold = GoogleFonts.poppins(
   color: AppPropertyColor.black,
+  fontWeight: FontWeight.w600,
+  fontSize: 22,
+);
+
+final lv2TextStyleBoldWhite = GoogleFonts.poppins(
+  color: AppPropertyColor.white,
   fontWeight: FontWeight.w600,
   fontSize: 22,
 );
