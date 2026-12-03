@@ -6,6 +6,7 @@ import 'package:flutter_flow/core/app_properties/app_properties.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class CustomTextField extends StatelessWidget {
+  final bool expand;
   final FocusNode? focusNode;
   final Widget? prefix;
   final String? label;
@@ -23,8 +24,10 @@ class CustomTextField extends StatelessWidget {
   final Function(bool value)? changeVisiblePass;
   final bool visiblepass;
   final bool labelVisibility;
+  final int maxLine;
   const CustomTextField({
     super.key,
+    this.maxLine = 1,
     this.focusNode,
     this.prefix,
     this.label,
@@ -42,6 +45,7 @@ class CustomTextField extends StatelessWidget {
     this.onChanged,
     this.changeVisiblePass,
     this.visiblepass = false,
+    this.expand = false,
   });
 
   @override
@@ -50,6 +54,11 @@ class CustomTextField extends StatelessWidget {
       onTapOutside: (event) {
         FocusManager.instance.primaryFocus?.unfocus();
       },
+      textAlignVertical: expand
+          ? TextAlignVertical.top
+          : TextAlignVertical.center,
+      maxLines: expand ? null : maxLine,
+      expands: expand,
       focusNode: focusNode,
       textAlign: alignEnd ? TextAlign.end : TextAlign.start,
       validator: validator,

@@ -20,6 +20,18 @@ final titleTextStyle = GoogleFonts.poppins(
   fontSize: 35,
 );
 
+final titleTextStyleAmountHint = GoogleFonts.poppins(
+  color: AppPropertyColor.greyLight,
+  fontWeight: FontWeight.w800,
+  fontSize: 35,
+);
+
+final titleTextStyleAmount = GoogleFonts.poppins(
+  color: const Color.fromARGB(255, 53, 53, 53),
+  fontWeight: FontWeight.w800,
+  fontSize: 35,
+);
+
 final titleTextStyle2 = GoogleFonts.poppins(
   color: AppPropertyColor.black,
   fontWeight: FontWeight.w700,

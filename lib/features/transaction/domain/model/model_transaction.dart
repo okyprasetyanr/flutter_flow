@@ -15,7 +15,7 @@ class ModelTransaction with Equatable {
   final String idCategory;
   final double amount;
   final EnumTypeTransaction type;
-  final EnumIconFromId iconId;
+  final EnumCategory iconId;
   final Color colorHex;
   final DateTime date;
 
@@ -44,9 +44,7 @@ class ModelTransaction with Equatable {
       type: EnumTypeTransactionX.fromString(
         data[EnumModelTransaction.type.value],
       ),
-      iconId: EnumIconFromIdX.fromServer(
-        data[EnumModelTransaction.iconId.value],
-      ),
+      iconId: EnumCategoryX.fromServer(data[EnumModelTransaction.iconId.value]),
       colorHex: HelperColor.parseHexColor(
         data[EnumModelTransaction.colorHex.value],
       ),
@@ -61,7 +59,7 @@ class ModelTransaction with Equatable {
     String? idCategory,
     double? amount,
     EnumTypeTransaction? type,
-    EnumIconFromId? iconId,
+    EnumCategory? iconId,
     Color? colorHex,
     DateTime? date,
   }) {
