@@ -16,6 +16,7 @@ class AppPropertyColor {
   static const Color grey = Color.fromARGB(255, 117, 117, 117);
   static const Color transparent = Color.fromARGB(0, 0, 0, 0);
   static const Color green = Color.fromARGB(225, 76, 1775, 80);
+  static const Color blue = Color.fromARGB(224, 66, 126, 255);
 }
 
 class AppPropertyText {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
+import 'package:flutter_flow/features/setting/presentation/page/setting_page.dart';
 import 'package:flutter_flow/features/shared/footer/presentation/footer.dart';
 import 'package:flutter_flow/features/shared/header/presentation/header.dart';
-import 'package:flutter_flow/features/statistic/presentation/page/statistic_page.dart';
 
 class MainMenuPage extends StatefulWidget {
   const MainMenuPage({super.key});
@@ -23,7 +23,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
           children: [
             Header(),
             const SizedBox(height: 10),
-            Expanded(child: StatisticPage()),
+            Expanded(child: SettingPage()),
             Footer(),
           ],
         ),

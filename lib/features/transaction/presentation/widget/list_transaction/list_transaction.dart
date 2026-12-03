@@ -46,7 +46,7 @@ class _ListTransactionState extends State<ListTransaction> {
                 textAlign: TextAlign.start,
               ),
 
-              Divider(color: AppPropertyColor.greyLight, height: 1),
+              const Divider(color: AppPropertyColor.greyLight, height: 1),
             ],
             Padding(
               padding: const EdgeInsets.only(left: 10, top: 10),

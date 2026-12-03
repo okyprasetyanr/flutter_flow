@@ -23,7 +23,7 @@ class ContentWallet extends StatelessWidget {
       children: [
         if (showType) ...[
           Text(dataWallet.walletType.text, style: lv2TextStyleBold),
-          Divider(color: AppPropertyColor.greyLight, height: 1),
+          const Divider(color: AppPropertyColor.greyLight, height: 1),
           const SizedBox(height: 10),
         ],
         Padding(

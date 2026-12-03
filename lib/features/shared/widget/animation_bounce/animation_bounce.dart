@@ -13,10 +13,10 @@ class AnimationBounce extends StatefulWidget {
   });
 
   @override
-  State<AnimationBounce> createState() => _AnimationBounce();
+  State<AnimationBounce> createState() => _AnimationBounceState();
 }
 
-class _AnimationBounce extends State<AnimationBounce>
+class _AnimationBounceState extends State<AnimationBounce>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _scaleAnimation;
@@ -26,7 +26,7 @@ class _AnimationBounce extends State<AnimationBounce>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 1000),
     );
     _scaleAnimation = Tween<double>(
       begin: 1.0,
@@ -44,12 +44,21 @@ class _AnimationBounce extends State<AnimationBounce>
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => _controller.forward(),
-      onTapUp: (_) {
-        _controller.reverse();
-        widget.onTap();
+      onTapDown: (_) {
+        _controller.forward();
       },
-      onTapCancel: () => _controller.reverse(),
+      onTapUp: (_) async {
+        widget.onTap();
+        if (_controller.isAnimating) {
+          await _controller.forward();
+        }
+        if (mounted) {
+          _controller.reverse();
+        }
+      },
+      onTapCancel: () {
+        _controller.reverse();
+      },
       child: ScaleTransition(scale: _scaleAnimation, child: widget.child),
     );
   }
