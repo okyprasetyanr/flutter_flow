@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/features/dashboard/presentation/widget/cash_flow/cash_flow_main/cash_flow_main.dart';
-import 'package:flutter_flow/features/dashboard/presentation/widget/saving_for/saving_for_main/saving_for_main.dart';
+import 'package:flutter_flow/features/shared/widget/saving/saving_list_main/saving_list_main.dart';
 import 'package:flutter_flow/features/shared/widget/summary/summary_main/summary_main.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -21,7 +21,7 @@ class _DashboardPageState extends State<DashboardPage> {
         const SizedBox(height: 10),
         SummaryMain(),
         const SizedBox(height: 10),
-        Expanded(child: SavingForMain()),
+        Expanded(child: SavingListMain()),
       ],
     );
   }

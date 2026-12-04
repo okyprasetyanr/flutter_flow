@@ -1,13 +1,15 @@
 import 'package:equatable/equatable.dart';
 
-class ModelSavingFor with Equatable {
+class ModelSaving with Equatable {
+  final String id;
   final String dreamName;
   final double dreamPrice;
   final double dreamCollected;
   final double percent;
   final bool reach;
 
-  ModelSavingFor({
+  ModelSaving({
+    required this.id,
     required this.dreamName,
     required this.dreamPrice,
     required this.dreamCollected,
@@ -15,14 +17,15 @@ class ModelSavingFor with Equatable {
     required this.reach,
   });
 
-  ModelSavingFor copyWith(
+  ModelSaving copyWith(
     String? dreamName,
     double? dreamPrice,
     double? dreamCollected,
     double? percent,
     bool? reach,
   ) {
-    return ModelSavingFor(
+    return ModelSaving(
+      id: id,
       dreamName: dreamName ?? this.dreamName,
       dreamPrice: dreamPrice ?? this.dreamPrice,
       dreamCollected: dreamCollected ?? this.dreamCollected,
@@ -32,5 +35,5 @@ class ModelSavingFor with Equatable {
   }
 
   @override
-  List<Object?> get props => [dreamName, dreamPrice, dreamCollected, reach];
+  List<Object?> get props => [dreamName, dreamPrice, dreamCollected, reach, id];
 }

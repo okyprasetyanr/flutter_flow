@@ -8,11 +8,12 @@ String formatPriceRp(double nominal) {
       .replaceAll("R", "")
       .replaceAll(".", "")
       .replaceAll(",", "")
-      .replaceAll("R", "");
+      .replaceAll("p", "")
+      .replaceAll(" ", "");
   final format = NumberFormat.currency(
     locale: 'id',
     decimalDigits: 2,
-    symbol: 'Rp',
+    symbol: 'Rp ',
   );
   final convertnominal = double.tryParse(nominalfinal);
   return format.format(convertnominal);
