@@ -16,12 +16,10 @@ class MainApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         builder: (context, child) {
-          // Get Device DPI size
           final mediaQuery = MediaQuery.of(context);
           final double aspectRatio =
               mediaQuery.size.height / mediaQuery.size.width;
 
-          // Calculate a proportional height so that there is no empty space or cropping.
           final double targetHeight =
               AppPropertySizeDisplay.sizeDisplay * aspectRatio;
 
@@ -30,7 +28,6 @@ class MainApp extends StatelessWidget {
             child: SizedBox(
               width: AppPropertySizeDisplay.sizeDisplay,
               height: targetHeight,
-              // Update the MediaQuery data within it so that dialogs, the keyboard, and bottom sheets remain precise.
               child: MediaQuery(
                 data: mediaQuery.copyWith(
                   size: Size(AppPropertySizeDisplay.sizeDisplay, targetHeight),

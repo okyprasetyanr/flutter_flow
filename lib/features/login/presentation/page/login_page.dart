@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
-import 'package:flutter_flow/features/login/presentation/widget/decortaion/login_decoration.dart';
-import 'package:flutter_flow/features/main_menu/presentation/page/main_menu_page.dart';
-import 'package:flutter_flow/shared/common_widget/button/custom_button.dart';
-import 'package:flutter_flow/shared/common_widget/text_field/custom_text_field.dart';
+import 'package:flutter_flow/features/login/presentation/widget/login_decoration/login_decoration.dart';
+import 'package:flutter_flow/features/login/presentation/widget/login_form/login_form.dart';
+import 'package:flutter_flow/features/login/presentation/widget/login_method/login_method.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class LoginPage extends StatefulWidget {
@@ -20,7 +19,6 @@ class _LoginPageState extends State<LoginPage> {
       resizeToAvoidBottomInset: false,
       body: Builder(
         builder: (context) {
-          // Calculating the full height of the screen based on the screen's physical aspect ratio (excluding the keyboard)
           final view = View.of(context);
           final double aspectRatio =
               view.physicalSize.height / view.physicalSize.width;
@@ -30,8 +28,7 @@ class _LoginPageState extends State<LoginPage> {
           return OverflowBox(
             minHeight: fullHeight,
             maxHeight: fullHeight,
-            alignment: Alignment
-                .topCenter, // Lock the position from the top so that the bottom section is not pushed upward
+            alignment: Alignment.topCenter,
             child: Stack(
               children: [
                 Positioned.fill(
@@ -60,117 +57,9 @@ class _LoginPageState extends State<LoginPage> {
                           style: lv1TextStyleBold,
                         ),
                         const SizedBox(height: 30),
-                        CustomTextField(
-                          labelVisibility: false,
-                          label: "Username",
-                          moreRadius: true,
-                          prefix: Icon(Icons.person_rounded),
-                        ),
-
-                        const SizedBox(height: 25),
-                        CustomTextField(
-                          labelVisibility: false,
-                          label: "Password",
-                          moreRadius: true,
-                          password: true,
-                          visiblepass: true,
-                          prefix: Icon(Icons.password_rounded),
-                          changeVisiblePass: (value) => {},
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  Checkbox(
-                                    value: false,
-                                    onChanged: (value) => (),
-                                    checkColor: AppPropertyColor.primary,
-                                  ),
-                                  Text("Remember Me", style: lv05TextStyle),
-                                ],
-                              ),
-                            ),
-                            Text("Forgot Password?", style: lv05TextStyleBold),
-                          ],
-                        ),
-                        const SizedBox(height: 25),
-                        Center(
-                          child: CustomButton(
-                            backgroundColor: AppPropertyColor.primary,
-                            child: Text("Sign-In", style: lv2TextStyleWhite),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const MainMenuPage(),
-                              ),
-                            ),
-                          ),
-                        ),
+                        LoginForm(),
                         const SizedBox(height: 20),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: AppPropertyColor.grey,
-                              ),
-                            ),
-                            const SizedBox(width: 20),
-                            Text("Or", style: lv1TextStyle),
-                            const SizedBox(width: 20),
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: AppPropertyColor.grey,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                        CustomButton(
-                          moreRadius: true,
-                          backgroundColor: AppPropertyColor.white,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset("assets/google.png", height: 40),
-                              const SizedBox(width: 20),
-                              Text("Masuk Dengan Google", style: lv1TextStyle),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        CustomButton(
-                          moreRadius: true,
-                          backgroundColor: AppPropertyColor.white,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset("assets/facebook.png", height: 40),
-                              const SizedBox(width: 20),
-                              Text(
-                                "Masuk Dengan Facebook",
-                                style: lv1TextStyle,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 40),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("Don't have Account?", style: lv1TextStyle),
-                            const SizedBox(width: 10),
-                            CustomButton(
-                              backgroundColor: AppPropertyColor.white,
-                              child: Text(
-                                "Sign-Up",
-                                style: lv1TextStylePrimaryPrice,
-                              ),
-                            ),
-                          ],
-                        ),
+                        LoginMethod(),
                       ],
                     ),
                   ),
