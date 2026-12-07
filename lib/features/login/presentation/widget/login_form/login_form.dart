@@ -1,12 +1,22 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:flutter_flow/core/app_properties/app_properties.dart';
-import 'package:flutter_flow/features/main_menu/presentation/page/main_menu_page.dart';
+import 'package:flutter_flow/features/login/presentation/bloc/login_bloc/login_bloc.dart';
+import 'package:flutter_flow/features/login/presentation/bloc/login_event/logic_event.dart';
 import 'package:flutter_flow/shared/common_widget/button/custom_button.dart';
 import 'package:flutter_flow/shared/common_widget/text_field/custom_text_field.dart';
 import 'package:flutter_flow/shared/style/text_size.dart';
 
 class LoginForm extends StatelessWidget {
-  const LoginForm({super.key});
+  final TextEditingController userNameController;
+  final TextEditingController passwordController;
+  const LoginForm({
+    super.key,
+    required this.userNameController,
+    required this.passwordController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +24,7 @@ class LoginForm extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         CustomTextField(
+          controller: userNameController,
           labelVisibility: false,
           label: "Username",
           moreRadius: true,
@@ -21,6 +32,7 @@ class LoginForm extends StatelessWidget {
         ),
         const SizedBox(height: 25),
         CustomTextField(
+          controller: passwordController,
           labelVisibility: false,
           label: "Password",
           moreRadius: true,
@@ -51,10 +63,14 @@ class LoginForm extends StatelessWidget {
           child: CustomButton(
             backgroundColor: AppPropertyColor.primary,
             child: Text("Sign-In", style: lv2TextStyleWhite),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const MainMenuPage()),
-            ),
+            onPressed: () {
+              context.read<LoginBloc>().add(
+                LoginEventLogin(
+                  userName: userNameController.text,
+                  password: passwordController.text,
+                ),
+              );
+            },
           ),
         ),
       ],

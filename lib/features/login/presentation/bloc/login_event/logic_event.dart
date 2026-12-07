@@ -1,6 +1,11 @@
 class LoginEvent {}
 
-class LoginEventLogin extends LoginEvent {}
+class LoginEventLogin extends LoginEvent {
+  final String userName;
+  final String password;
+
+  LoginEventLogin({required this.userName, required this.password});
+}
 
 class LoginEventAutoLogin extends LoginEvent {}
 

@@ -20,6 +20,8 @@ dependencies:
   fl_chart: ^1.3.2
   shared_preferences: any
   internet_connection_checker_plus: any
+  top_snackbar_flutter: any
+  rxdart: ^0.28.0
   
 dev_dependencies:
   flutter_test:
