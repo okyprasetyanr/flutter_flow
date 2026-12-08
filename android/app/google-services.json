@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "384179305708",
+    "firebase_url": "https://ringkasflow-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ringkasflow",
+    "storage_bucket": "ringkasflow.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:384179305708:android:dadb23cadb07a39a75f9c9",
+        "android_client_info": {
+          "package_name": "com.example.flutter_flow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_km2wCtD6-3xA7C8o01R-VCGrZqR6VdM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
